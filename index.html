@@ -5,10 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Kopi Senja | Kedai Kopi &amp; Layanan Acara</title>
 
-    <!-- Google Fonts -->
+    <!-- Google Fonts: Lora (Display/Serif) & Plus Jakarta Sans (UI/Body) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
     <!-- Bootstrap 5 CSS & Bootstrap Icons -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
@@ -16,6 +16,374 @@
 
     <!-- Tema Cokelat Tua - Muda -->
     <link rel="stylesheet" href="style.css" />
+
+    <!-- Penyesuaian Tipografi, Proporsi, & Layout -->
+    <style>
+      :root {
+        --font-display: "Lora", Georgia, serif;
+        --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+        --coklat-gelap: #26160f;
+        --coklat-tua: #46291b;
+        --coklat-mocha: #7a4e32;
+        --coklat-muda: #c5956c;
+        --coklat-latte: #e3c8af;
+        --krem-hangat: #faf4ed;
+        --teks-redup: #6b5648;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family: var(--font-sans);
+        color: #2f1f17;
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      section[id],
+      #pemesanan-acara,
+      #pemesanan-online {
+        scroll-margin-top: 88px;
+      }
+
+      /* Navbar */
+      #mainNav .navbar-brand {
+        font-family: var(--font-display);
+        font-weight: 700;
+        font-size: 1.18rem;
+        letter-spacing: 0.08em;
+      }
+
+      #mainNav .nav-link {
+        font-family: var(--font-sans);
+        font-weight: 600;
+        font-size: 0.84rem;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+      }
+
+      #mainNav .dropdown-item {
+        font-family: var(--font-sans);
+        font-size: 0.88rem;
+        font-weight: 500;
+        padding: 0.55rem 1rem;
+      }
+
+      /* Hero / Jumbotron */
+      header.masthead {
+        min-height: 78vh;
+        display: flex;
+        align-items: center;
+        padding: 7.5rem 0 5.5rem;
+        background-position: center;
+        background-size: cover;
+      }
+
+      .hero-eyebrow {
+        display: inline-block;
+        font-family: var(--font-sans);
+        font-size: 0.78rem;
+        font-weight: 600;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--coklat-latte);
+        margin-bottom: 1rem;
+      }
+
+      .masthead .masthead-heading {
+        font-family: var(--font-display);
+        font-weight: 700;
+        font-size: clamp(2.25rem, 4.6vw, 3.7rem);
+        line-height: 1.16;
+        letter-spacing: -0.01em;
+        text-transform: none;
+        margin-bottom: 1.1rem;
+      }
+
+      .masthead .masthead-lead {
+        font-family: var(--font-display);
+        font-style: italic;
+        font-weight: 400;
+        font-size: clamp(1.08rem, 1.8vw, 1.32rem);
+        line-height: 1.5;
+        color: #f4e6d6;
+        max-width: 560px;
+        margin: 0 auto 2.1rem;
+      }
+
+      /* Tombol konsisten */
+      .btn-kopi,
+      .btn-outline-kopi,
+      .btn-wa-paket {
+        font-family: var(--font-sans);
+        font-weight: 600;
+        font-size: 0.9rem;
+        letter-spacing: 0.02em;
+        text-transform: none;
+        transition: all 0.22s ease;
+      }
+
+      .btn-kopi {
+        padding: 0.78rem 1.9rem;
+        background-color: var(--coklat-muda);
+        border: 1.5px solid var(--coklat-muda);
+        color: #fff;
+      }
+
+      .btn-kopi:hover,
+      .btn-kopi:focus {
+        background-color: #b08057;
+        border-color: #b08057;
+        color: #fff;
+        transform: translateY(-1px);
+      }
+
+      .btn-hero {
+        font-size: 0.95rem;
+        padding: 0.85rem 2.35rem;
+      }
+
+      .btn-outline-kopi {
+        border: 1.5px solid var(--coklat-mocha);
+        color: var(--coklat-tua);
+        background-color: transparent;
+      }
+
+      .btn-outline-kopi:hover {
+        background-color: var(--coklat-tua);
+        border-color: var(--coklat-tua);
+        color: #fff;
+      }
+
+      /* Judul section */
+      .page-section {
+        padding: 4.75rem 0;
+      }
+
+      .section-heading {
+        font-family: var(--font-display);
+        font-weight: 700;
+        font-size: clamp(1.85rem, 2.8vw, 2.4rem);
+        line-height: 1.22;
+        letter-spacing: -0.01em;
+        text-transform: none;
+        color: var(--coklat-gelap);
+        margin-bottom: 0.65rem;
+      }
+
+      .section-subheading {
+        font-family: var(--font-sans);
+        font-style: normal;
+        font-weight: 400;
+        font-size: 0.96rem;
+        line-height: 1.65;
+        color: var(--teks-redup);
+        max-width: 600px;
+        margin: 0 auto 2.6rem;
+      }
+
+      /* Tentang Kami */
+      .about-title {
+        font-family: var(--font-display);
+        font-weight: 700;
+        font-size: 1.5rem;
+        color: var(--coklat-tua);
+        margin-bottom: 0.85rem;
+      }
+
+      .info-card h6 {
+        font-family: var(--font-sans);
+        font-weight: 700;
+        font-size: 0.94rem;
+        color: var(--coklat-gelap);
+      }
+
+      /* Kartu Formulir Berdampingan */
+      .form-card {
+        background-color: #fff;
+        border: 1px solid #eadcc9;
+        border-radius: 1.15rem;
+        padding: 2rem;
+        box-shadow: 0 10px 30px rgba(38, 22, 15, 0.06);
+      }
+
+      .form-card-acara {
+        border-top: 4px solid var(--coklat-tua);
+      }
+
+      .form-card-online {
+        border-top: 4px solid var(--coklat-muda);
+        background-color: #fffaf5;
+      }
+
+      .service-card-title {
+        font-family: var(--font-display);
+        font-weight: 700;
+        font-size: 1.6rem;
+        color: var(--coklat-gelap);
+        margin-bottom: 0.4rem;
+      }
+
+      .service-card-desc {
+        font-family: var(--font-sans);
+        font-size: 0.9rem;
+        line-height: 1.55;
+        color: var(--teks-redup);
+        max-width: 390px;
+        margin: 0 auto 1.6rem;
+      }
+
+      .form-card .form-label {
+        font-family: var(--font-sans);
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: var(--coklat-tua);
+        margin-bottom: 0.35rem;
+      }
+
+      .form-card .form-control,
+      .form-card .form-select {
+        font-family: var(--font-sans);
+        font-size: 0.9rem;
+        border-color: #ddcebe;
+        border-radius: 0.65rem;
+        padding: 0.62rem 0.85rem;
+      }
+
+      .form-card .form-control:focus,
+      .form-card .form-select:focus {
+        border-color: var(--coklat-muda);
+        box-shadow: 0 0 0 0.2rem rgba(197, 149, 108, 0.22);
+      }
+
+      /* Paket Stall */
+      .package-card h2 {
+        font-family: var(--font-display);
+        font-weight: 700;
+        font-size: 2rem;
+      }
+
+      .package-card.featured p.text-muted {
+        color: rgba(255, 255, 255, 0.78) !important;
+      }
+
+      /* Filter & Kartu Menu */
+      .menu-filter-bar {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0.5rem;
+        margin-bottom: 2.25rem;
+      }
+
+      .menu-filter-btn {
+        font-family: var(--font-sans);
+        font-size: 0.84rem;
+        font-weight: 600;
+        padding: 0.48rem 1.15rem;
+        border-radius: 999px;
+        border: 1.5px solid #decbb7;
+        background-color: #fff;
+        color: var(--coklat-tua);
+        transition: all 0.2s ease;
+      }
+
+      .menu-filter-btn:hover,
+      .menu-filter-btn.active {
+        background-color: var(--coklat-tua);
+        border-color: var(--coklat-tua);
+        color: #fff;
+      }
+
+      .menu-card {
+        border: 1px solid #ece0d3;
+        border-radius: 1rem;
+        overflow: hidden;
+        transition:
+          transform 0.22s ease,
+          box-shadow 0.22s ease;
+      }
+
+      .menu-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 14px 28px rgba(38, 22, 15, 0.1);
+      }
+
+      .menu-img-wrap {
+        position: relative;
+        aspect-ratio: 4 / 3;
+        overflow: hidden;
+        background-color: #efe4d7;
+      }
+
+      .menu-img-wrap img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+
+      .menu-category-badge {
+        position: absolute;
+        top: 0.7rem;
+        left: 0.7rem;
+        font-family: var(--font-sans);
+        font-size: 0.7rem;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        padding: 0.26rem 0.65rem;
+        border-radius: 999px;
+        background-color: rgba(38, 22, 15, 0.82);
+        color: #f8eee2;
+        backdrop-filter: blur(4px);
+      }
+
+      .menu-card .card-title {
+        font-family: var(--font-display);
+        font-weight: 700;
+        font-size: 1.08rem;
+        line-height: 1.3;
+        color: var(--coklat-gelap);
+      }
+
+      .menu-price {
+        font-family: var(--font-sans);
+        font-weight: 700;
+        font-size: 0.92rem;
+        color: var(--coklat-mocha);
+      }
+
+      .menu-card .card-text {
+        font-family: var(--font-sans);
+        font-size: 0.82rem;
+        line-height: 1.5;
+        color: var(--teks-redup);
+      }
+
+      /* Footer */
+      footer h5 {
+        font-family: var(--font-display);
+        letter-spacing: 0.08em;
+      }
+
+      footer h6 {
+        font-family: var(--font-sans);
+        font-size: 0.82rem;
+        letter-spacing: 0.1em;
+      }
+
+      @media (max-width: 575.98px) {
+        header.masthead {
+          min-height: 70vh;
+          padding: 6.5rem 0 4.25rem;
+        }
+        .form-card {
+          padding: 1.45rem;
+        }
+      }
+    </style>
   </head>
   <body id="home">
     <!-- 1. NAVBAR -->
@@ -29,12 +397,12 @@
           <span class="navbar-toggler-icon"></span>
         </button>
         <div class="collapse navbar-collapse" id="navbarMenu">
-          <ul class="navbar-nav ms-auto py-3 py-lg-0">
+          <ul class="navbar-nav ms-auto py-3 py-lg-0 align-items-lg-center gap-lg-2">
             <li class="nav-item">
               <a class="nav-link active" href="#home">Home</a>
             </li>
             <li class="nav-item dropdown">
-              <a class="nav-link dropdown-toggle" href="#" id="layananDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false"> Layanan </a>
+              <a class="nav-link dropdown-toggle" href="#" id="layananDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">Layanan</a>
               <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="layananDropdown">
                 <li>
                   <a class="dropdown-item" href="#pemesanan-acara"><i class="bi bi-calendar-event me-2"></i>Pemesanan Acara</a>
@@ -57,64 +425,39 @@
 
     <!-- 2. JUMBOTRON -->
     <header class="masthead">
-      <div class="container">
-        <span class="hero-badge"><i class="bi bi-stars me-1"></i> Kedai Kopi Lokal &amp; Catering Acara</span>
+      <div class="container text-center">
+        <span class="hero-eyebrow">Kedai Kopi Lokal &amp; Catering Acara</span>
         <h1 class="masthead-heading">Selamat Datang di Kopi Senja</h1>
-        <p class="masthead-lead font-serif fst-italic">“Nikmati seduhan hangat di setiap cerita. Informasi menu, harga, jam buka, lokasi, hingga pemesanan acara kini terpusat dalam satu tempat.”</p>
-        <div class="d-flex flex-wrap justify-content-center gap-3">
-          <a class="btn btn-kopi btn-lg rounded-pill shadow" href="#daftar-menu">Lihat Menu</a>
-          <a class="btn btn-outline-light btn-lg rounded-pill px-4" href="#pemesanan-acara">Pesan Acara</a>
-        </div>
+        <p class="masthead-lead">“Nikmati seduhan hangat di setiap cerita”</p>
+        <a class="btn btn-kopi btn-hero rounded-pill shadow" href="#daftar-menu">Lihat Menu</a>
       </div>
     </header>
-
-    <!-- STAT SINGKAT USAHA -->
-    <div class="stat-strip">
-      <div class="container">
-        <div class="row text-center g-3">
-          <div class="col-4">
-            <div class="stat-num">1</div>
-            <small class="text-uppercase opacity-75">Gerai Nyaman</small>
-          </div>
-          <div class="col-4">
-            <div class="stat-num">6</div>
-            <small class="text-uppercase opacity-75">Barista &amp; Staf</small>
-          </div>
-          <div class="col-4">
-            <div class="stat-num">±20</div>
-            <small class="text-uppercase opacity-75">Item Menu Pilihan</small>
-          </div>
-        </div>
-      </div>
-    </div>
 
     <!-- 3. TENTANG KAMI -->
     <section class="page-section" id="tentang-kami">
       <div class="container">
         <div class="text-center">
-          <span class="section-tag">Profil Kedai</span>
           <h2 class="section-heading">Tentang Kami</h2>
-          <p class="section-subheading font-serif fst-italic">Tempat singgah hangat dengan racikan kopi nusantara, layanan ramah, dan informasi lengkap di satu halaman.</p>
+          <p class="section-subheading">Tempat singgah hangat dengan racikan kopi nusantara, layanan ramah, dan informasi kedai lengkap dalam satu halaman.</p>
         </div>
         <div class="row g-4 align-items-center">
           <div class="col-lg-6">
-            <h4 class="fw-bold mb-3" style="color: var(--coklat-tua)">Kopi Senja — Hangat dari Seduhan Pertama</h4>
+            <h3 class="about-title">Hangat dari Seduhan Pertama</h3>
             <p class="text-muted mb-4">
-              Kopi Senja adalah UMKM kedai kopi yang berkomitmen menghadirkan cita rasa kopi berkualitas dengan harga bersahabat. Didukung oleh 6 karyawan berpengalaman, kami melayani pelanggan harian maupun kebutuhan acara spesial secara
-              lebih terstruktur.
+              Kopi Senja hadir menyajikan cita rasa kopi berkualitas dengan harga bersahabat. Kami melayani kunjungan harian di kedai maupun kebutuhan acara spesial dengan alur pemesanan yang lebih rapi dan jelas.
             </p>
             <div class="row g-3 mb-3">
               <div class="col-sm-6">
-                <div class="info-card">
+                <div class="info-card h-100">
                   <div class="info-icon mb-2"><i class="bi bi-cup-straw"></i></div>
-                  <h6 class="fw-bold mb-1">Dine-In</h6>
+                  <h6 class="mb-1">Dine-In</h6>
                   <p class="small text-muted mb-0">Area duduk nyaman bernuansa hangat untuk bekerja, belajar, atau berkumpul.</p>
                 </div>
               </div>
               <div class="col-sm-6">
-                <div class="info-card">
+                <div class="info-card h-100">
                   <div class="info-icon mb-2"><i class="bi bi-bag-heart"></i></div>
-                  <h6 class="fw-bold mb-1">Takeaway</h6>
+                  <h6 class="mb-1">Takeaway</h6>
                   <p class="small text-muted mb-0">Pesanan cepat dan rapi untuk dibawa pulang atau diantar langsung ke lokasimu.</p>
                 </div>
               </div>
@@ -123,7 +466,7 @@
               <div class="d-flex align-items-start gap-3">
                 <div class="info-icon"><i class="bi bi-clock-history"></i></div>
                 <div>
-                  <h6 class="fw-bold mb-1">Jam Buka Kedai</h6>
+                  <h6 class="mb-1">Jam Buka Kedai</h6>
                   <p class="small text-muted mb-1"><strong>Senin – Jumat:</strong> 08.00 – 22.00 WIB</p>
                   <p class="small text-muted mb-0"><strong>Sabtu – Minggu:</strong> 09.00 – 23.00 WIB</p>
                 </div>
@@ -142,25 +485,25 @@
       </div>
     </section>
 
-    <!-- 4. PEMESANAN ACARA (5 Kolom) -->
-    <section class="page-section bg-krem" id="pemesanan-acara">
+    <!-- 4. PEMESANAN ACARA & PEMESANAN ONLINE (SATU BARIS BERDAMPINGAN) -->
+    <section class="page-section bg-krem" id="layanan">
       <div class="container">
-        <div class="text-center">
-          <span class="section-tag">Layanan 1</span>
-          <h2 class="section-heading">Pemesanan Acara</h2>
-          <p class="section-subheading font-serif fst-italic">Pesan catering kopi, sewa tempat, atau stall pernikahan secara terstruktur tanpa tenggelam di DM Instagram.</p>
-        </div>
-        <div class="row justify-content-center">
-          <div class="col-lg-8">
-            <div class="form-card">
-              <form id="formPemesananAcara">
+        <div class="row g-4 align-items-stretch">
+          <!-- Kolom Kiri: Pemesanan Acara (5 Kolom) -->
+          <div class="col-lg-6" id="pemesanan-acara">
+            <div class="form-card form-card-acara h-100 d-flex flex-column">
+              <div class="text-center">
+                <h2 class="service-card-title">Pemesanan Acara</h2>
+                <p class="service-card-desc">Pesan catering kopi, sewa tempat, atau stall pernikahan secara terjadwal dan terstruktur.</p>
+              </div>
+              <form id="formPemesananAcara" class="d-flex flex-column flex-grow-1">
                 <div class="row g-3">
-                  <div class="col-md-6">
-                    <label for="acaraNama" class="form-label fw-semibold">Nama Lengkap</label>
+                  <div class="col-12">
+                    <label for="acaraNama" class="form-label">Nama Lengkap</label>
                     <input type="text" class="form-control" id="acaraNama" name="nama_lengkap" placeholder="Masukkan nama lengkap" required />
                   </div>
-                  <div class="col-md-6">
-                    <label for="acaraJenis" class="form-label fw-semibold">Jenis Acara</label>
+                  <div class="col-sm-6">
+                    <label for="acaraJenis" class="form-label">Jenis Acara</label>
                     <select class="form-select" id="acaraJenis" name="jenis_acara" required>
                       <option value="" selected disabled>Pilih jenis acara...</option>
                       <option value="Catering Kopi">Catering Kopi</option>
@@ -168,57 +511,50 @@
                       <option value="Stall Pernikahan">Stall Pernikahan</option>
                     </select>
                   </div>
-                  <div class="col-md-6">
-                    <label for="acaraTanggal" class="form-label fw-semibold">Tanggal Acara</label>
+                  <div class="col-sm-6">
+                    <label for="acaraTanggal" class="form-label">Tanggal Acara</label>
                     <input type="date" class="form-control" id="acaraTanggal" name="tanggal_acara" required />
                   </div>
-                  <div class="col-md-6">
-                    <label for="acaraTamu" class="form-label fw-semibold">Jumlah Tamu</label>
+                  <div class="col-sm-6">
+                    <label for="acaraTamu" class="form-label">Jumlah Tamu</label>
                     <input type="number" class="form-control" id="acaraTamu" name="jumlah_tamu" min="10" placeholder="Contoh: 100" required />
                   </div>
-                  <div class="col-12">
-                    <label for="acaraWa" class="form-label fw-semibold">Nomor WhatsApp</label>
-                    <input type="tel" class="form-control" id="acaraWa" name="nomor_whatsapp" placeholder="Contoh: 081234567890" required />
+                  <div class="col-sm-6">
+                    <label for="acaraWa" class="form-label">Nomor WhatsApp</label>
+                    <input type="tel" class="form-control" id="acaraWa" name="nomor_whatsapp" placeholder="081234567890" required />
                   </div>
-                  <div class="col-12 text-center mt-3">
-                    <button type="submit" class="btn btn-kopi rounded-pill px-5" id="btnSubmitAcara"><i class="bi bi-send me-2"></i>Kirim Pemesanan Acara</button>
-                  </div>
+                </div>
+                <div class="text-center mt-auto pt-4">
+                  <button type="submit" class="btn btn-kopi rounded-pill px-4 w-100" id="btnSubmitAcara"><i class="bi bi-send me-2"></i>Kirim Pemesanan Acara</button>
                 </div>
               </form>
               <div id="statusAcara" class="mt-3"></div>
             </div>
           </div>
-        </div>
-      </div>
-    </section>
 
-    <!-- 5. PEMESANAN ONLINE -->
-    <section class="page-section" id="pemesanan-online">
-      <div class="container">
-        <div class="text-center">
-          <span class="section-tag">Layanan 2</span>
-          <h2 class="section-heading">Pemesanan Online</h2>
-          <p class="section-subheading font-serif fst-italic">Pesan minuman favoritmu tanpa antre. Pilihan menu otomatis sinkron dengan Daftar Menu.</p>
-        </div>
-        <div class="row justify-content-center">
-          <div class="col-lg-8">
-            <div class="form-card" style="background-color: var(--krem-hangat)">
-              <form id="formPemesananOnline">
+          <!-- Kolom Kanan: Pemesanan Online (5 Kolom) -->
+          <div class="col-lg-6" id="pemesanan-online">
+            <div class="form-card form-card-online h-100 d-flex flex-column">
+              <div class="text-center">
+                <h2 class="service-card-title">Pemesanan Online</h2>
+                <p class="service-card-desc">Pesan minuman atau camilan favoritmu tanpa antre dengan pilihan menu lengkap.</p>
+              </div>
+              <form id="formPemesananOnline" class="d-flex flex-column flex-grow-1">
                 <div class="row g-3">
-                  <div class="col-md-6">
-                    <label for="onlineNama" class="form-label fw-semibold">Nama Lengkap</label>
+                  <div class="col-12">
+                    <label for="onlineNama" class="form-label">Nama Lengkap</label>
                     <input type="text" class="form-control" id="onlineNama" name="nama_lengkap" placeholder="Masukkan nama lengkap" required />
                   </div>
-                  <div class="col-md-6">
-                    <label for="onlineMenu" class="form-label fw-semibold">Pilihan Menu</label>
+                  <div class="col-12">
+                    <label for="onlineMenu" class="form-label">Pilihan Menu</label>
                     <select class="form-select" id="onlineMenu" name="pilihan_menu" required></select>
                   </div>
-                  <div class="col-md-6">
-                    <label for="onlineJumlah" class="form-label fw-semibold">Jumlah</label>
+                  <div class="col-sm-4">
+                    <label for="onlineJumlah" class="form-label">Jumlah</label>
                     <input type="number" class="form-control" id="onlineJumlah" name="jumlah" min="1" value="1" required />
                   </div>
-                  <div class="col-md-6">
-                    <label for="onlineMetode" class="form-label fw-semibold">Metode Pengambilan</label>
+                  <div class="col-sm-8">
+                    <label for="onlineMetode" class="form-label">Metode Pengambilan</label>
                     <select class="form-select" id="onlineMetode" name="metode_pengambilan" required>
                       <option value="" selected disabled>Pilih metode pengambilan...</option>
                       <option value="Ambil di Tempat">Ambil di Tempat</option>
@@ -226,12 +562,12 @@
                     </select>
                   </div>
                   <div class="col-12">
-                    <label for="onlineWa" class="form-label fw-semibold">Nomor WhatsApp</label>
-                    <input type="tel" class="form-control" id="onlineWa" name="nomor_whatsapp" placeholder="Contoh: 081234567890" required />
+                    <label for="onlineWa" class="form-label">Nomor WhatsApp</label>
+                    <input type="tel" class="form-control" id="onlineWa" name="nomor_whatsapp" placeholder="081234567890" required />
                   </div>
-                  <div class="col-12 text-center mt-3">
-                    <button type="submit" class="btn btn-kopi rounded-pill px-5" id="btnSubmitOnline"><i class="bi bi-bag-check me-2"></i>Kirim Pesanan Online</button>
-                  </div>
+                </div>
+                <div class="text-center mt-auto pt-4">
+                  <button type="submit" class="btn btn-kopi rounded-pill px-4 w-100" id="btnSubmitOnline"><i class="bi bi-bag-check me-2"></i>Kirim Pesanan Online</button>
                 </div>
               </form>
               <div id="statusOnline" class="mt-3"></div>
@@ -241,20 +577,19 @@
       </div>
     </section>
 
-    <!-- 6. SEWA STALL PERNIKAHAN (2 Paket) -->
-    <section class="page-section bg-krem" id="sewa-stall">
+    <!-- 5. SEWA STALL PERNIKAHAN (DI BAWAH, 2 PAKET) -->
+    <section class="page-section" id="sewa-stall">
       <div class="container">
         <div class="text-center">
-          <span class="section-tag">Layanan 3</span>
           <h2 class="section-heading">Sewa Stall Pernikahan</h2>
-          <p class="section-subheading font-serif fst-italic">Hadirkan aroma kopi segar dan booth bernuansa kayu estetik untuk menyempurnakan hari spesialmu.</p>
+          <p class="section-subheading">Hadirkan aroma kopi segar dan booth bernuansa kayu estetik untuk menyempurnakan hari spesialmu.</p>
         </div>
         <div class="row g-4 justify-content-center">
           <div class="col-md-6 col-lg-5">
             <div class="card package-card h-100 p-4 text-center">
               <div class="card-body d-flex flex-column">
                 <span class="badge rounded-pill mx-auto mb-2" style="background-color: var(--coklat-latte); color: var(--coklat-gelap)">Paket Intimate</span>
-                <h2 class="fw-bold my-2" style="color: var(--coklat-tua)">Rp2.500.000</h2>
+                <h2 class="my-2" style="color: var(--coklat-tua)">Rp2.500.000</h2>
                 <p class="text-muted small mb-4">Ideal untuk lamaran, akad, atau syukuran hangat</p>
                 <ul class="list-unstyled text-start mx-auto mb-4">
                   <li class="mb-2"><i class="bi bi-check-circle-fill me-2" style="color: var(--coklat-muda)"></i>Kapasitas tamu: <strong>100 tamu (100 cup)</strong></li>
@@ -262,7 +597,7 @@
                   <li class="mb-2"><i class="bi bi-check-circle-fill me-2" style="color: var(--coklat-muda)"></i>1 set stall minimalis kayu &amp; 1 barista</li>
                   <li class="mb-2"><i class="bi bi-check-circle-fill me-2" style="color: var(--coklat-muda)"></i>Durasi layanan 3 jam</li>
                 </ul>
-                <a href="https://wa.me/6281234567890?text=Halo%20Kopi%20Senja,%20saya%20tertarik%20dengan%20Paket%20Intimate%20Sewa%20Stall%20Pernikahan" target="_blank" class="btn btn-success rounded-pill mt-auto fw-semibold">
+                <a href="https://wa.me/6281234567890?text=Halo%20Kopi%20Senja,%20saya%20tertarik%20dengan%20Paket%20Intimate%20Sewa%20Stall%20Pernikahan" target="_blank" class="btn btn-success btn-wa-paket rounded-pill mt-auto">
                   <i class="bi bi-whatsapp me-2"></i>Hubungi via WhatsApp
                 </a>
               </div>
@@ -272,7 +607,7 @@
             <div class="card package-card featured h-100 p-4 text-center">
               <div class="card-body d-flex flex-column">
                 <span class="badge rounded-pill mx-auto mb-2" style="background-color: var(--coklat-muda); color: var(--coklat-gelap)">Favorit • Paket Grand Senja</span>
-                <h2 class="fw-bold my-2 text-white">Rp4.500.000</h2>
+                <h2 class="my-2 text-white">Rp4.500.000</h2>
                 <p class="text-muted small mb-4">Pilihan lengkap untuk resepsi meriah &amp; elegan</p>
                 <ul class="list-unstyled text-start mx-auto mb-4">
                   <li class="mb-2"><i class="bi bi-check-circle-fill me-2" style="color: var(--coklat-latte)"></i>Kapasitas tamu: <strong>250 tamu (250 cup)</strong></li>
@@ -283,7 +618,7 @@
                 <a
                   href="https://wa.me/6281234567890?text=Halo%20Kopi%20Senja,%20saya%20tertarik%20dengan%20Paket%20Grand%20Senja%20Sewa%20Stall%20Pernikahan"
                   target="_blank"
-                  class="btn btn-light rounded-pill mt-auto fw-bold"
+                  class="btn btn-light btn-wa-paket rounded-pill mt-auto"
                   style="color: var(--coklat-tua)"
                 >
                   <i class="bi bi-whatsapp me-2 text-success"></i>Hubungi via WhatsApp
@@ -295,70 +630,27 @@
       </div>
     </section>
 
-    <!-- 7. DAFTAR MENU -->
-    <section class="page-section" id="daftar-menu">
+    <!-- 6. DAFTAR MENU (20 Item) -->
+    <section class="page-section bg-krem" id="daftar-menu">
       <div class="container">
         <div class="text-center">
-          <span class="section-tag">Menu Andalan</span>
           <h2 class="section-heading">Daftar Menu</h2>
-          <p class="section-subheading font-serif fst-italic mb-3">Foto menu menggunakan URL gambar online dari browser. Tambahkan menu baru langsung dari browser melalui tombol di bawah ini.</p>
-          <button class="btn btn-outline-kopi rounded-pill btn-sm mb-4 px-3" data-bs-toggle="modal" data-bs-target="#modalTambahMenu"><i class="bi bi-image me-1"></i> Tambah Menu via URL Gambar Online</button>
+          <p class="section-subheading mb-4">Racikan kopi nusantara, minuman non-kopi, serta pastry dan camilan untuk menemani setiap momenmu.</p>
         </div>
+
+        <div class="menu-filter-bar" id="menuFilterBar">
+          <button type="button" class="menu-filter-btn active" data-category="Semua">Semua</button>
+          <button type="button" class="menu-filter-btn" data-category="Signature">Signature</button>
+          <button type="button" class="menu-filter-btn" data-category="Kopi">Kopi</button>
+          <button type="button" class="menu-filter-btn" data-category="Non-Kopi">Non-Kopi</button>
+          <button type="button" class="menu-filter-btn" data-category="Pastry & Snack">Pastry &amp; Snack</button>
+        </div>
+
         <div class="row g-4" id="menuContainer"></div>
       </div>
     </section>
 
-    <!-- MODAL TAMBAH MENU VIA URL GAMBAR ONLINE -->
-    <div class="modal fade" id="modalTambahMenu" tabindex="-1" aria-labelledby="modalTambahMenuLabel" aria-hidden="true">
-      <div class="modal-dialog modal-dialog-centered">
-        <div class="modal-content rounded-4 border-0 shadow">
-          <div class="modal-header text-white rounded-top-4" style="background-color: var(--coklat-tua)">
-            <h5 class="modal-title fw-bold" id="modalTambahMenuLabel"><i class="bi bi-link-45deg me-1"></i>Tambah Menu (Gambar Online)</h5>
-            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Tutup"></button>
-          </div>
-          <form id="formTambahMenu">
-            <div class="modal-body">
-              <div class="mb-3">
-                <label class="form-label fw-semibold">Nama Menu</label>
-                <input type="text" class="form-control" id="newMenuName" placeholder="Contoh: Aren Latte" required />
-              </div>
-              <div class="row g-2 mb-3">
-                <div class="col-6">
-                  <label class="form-label fw-semibold">Harga (Rp)</label>
-                  <input type="number" class="form-control" id="newMenuPrice" placeholder="23000" min="1000" required />
-                </div>
-                <div class="col-6">
-                  <label class="form-label fw-semibold">Kategori</label>
-                  <select class="form-select" id="newMenuCategory">
-                    <option value="Kopi">Kopi</option>
-                    <option value="Non-Kopi">Non-Kopi</option>
-                    <option value="Snack">Snack</option>
-                  </select>
-                </div>
-              </div>
-              <div class="mb-3">
-                <label class="form-label fw-semibold">Deskripsi Singkat</label>
-                <input type="text" class="form-control" id="newMenuDesc" placeholder="Deskripsi rasa menu..." required />
-              </div>
-              <div class="mb-3">
-                <label class="form-label fw-semibold">URL Gambar Online (dari Browser)</label>
-                <input type="url" class="form-control" id="newMenuImg" placeholder="https://..." required />
-                <div class="form-text">Klik kanan gambar di browser &rarr; <em>Copy image address</em> &rarr; tempel di sini.</div>
-              </div>
-              <div id="previewBox" class="d-none text-center border rounded-3 p-2 bg-light">
-                <img id="previewImg" src="" alt="Preview" style="max-height: 140px; border-radius: 8px; object-fit: cover" />
-              </div>
-            </div>
-            <div class="modal-footer border-0">
-              <button type="button" class="btn btn-light rounded-pill" data-bs-dismiss="modal">Batal</button>
-              <button type="submit" class="btn btn-kopi rounded-pill px-4">Tambahkan ke Menu</button>
-            </div>
-          </form>
-        </div>
-      </div>
-    </div>
-
-    <!-- 8. FOOTER -->
+    <!-- 7. FOOTER -->
     <footer>
       <div class="container">
         <div class="row g-4">
@@ -396,31 +688,68 @@
     <!-- Bootstrap 5 JS Bundle -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
-    <!-- Script Render Menu & Koneksi Google Sheets -->
+    <!-- Script Render 20 Menu, Filter Kategori, & Koneksi Google Sheets -->
     <script>
       const FALLBACK_IMG = "https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=800&q=80";
 
       const menuData = [
+        // Signature (2)
         {
           nama: "Kopi Susu Senja",
           harga: 22000,
           kategori: "Signature",
-          deskripsi: "Perpaduan espresso house blend, susu creamy, dan gula aren pilihan.",
+          deskripsi: "Espresso house blend, susu creamy, dan gula aren pilihan.",
           gambar: "https://images.unsplash.com/photo-1541167760496-1628856ab772?auto=format&fit=crop&w=800&q=80",
+        },
+        {
+          nama: "Es Kopi Susu Aren",
+          harga: 23000,
+          kategori: "Signature",
+          deskripsi: "Racikan kopi dingin lembut dengan manis alami gula aren cair.",
+          gambar: "https://images.pexels.com/photos/33267273/pexels-photo-33267273.jpeg?auto=compress&cs=tinysrgb&w=800",
+        },
+        // Kopi (8)
+        {
+          nama: "Espresso",
+          harga: 15000,
+          kategori: "Kopi",
+          deskripsi: "Ekstraksi kopi murni pekat dengan crema tebal dan aroma kuat.",
+          gambar: "https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=800&q=80",
         },
         {
           nama: "Americano",
           harga: 18000,
           kategori: "Kopi",
-          deskripsi: "Double shot espresso dengan air mineral segar, tersedia panas atau dingin.",
+          deskripsi: "Double shot espresso dengan air mineral, tersedia panas atau dingin.",
           gambar: "https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=800&q=80",
         },
         {
-          nama: "Matcha Latte",
-          harga: 25000,
-          kategori: "Non-Kopi",
-          deskripsi: "Bubuk matcha Jepang premium berpadu susu lembut yang menenangkan.",
-          gambar: "https://images.unsplash.com/photo-1536256263959-770b48d82b0a?auto=format&fit=crop&w=800&q=80",
+          nama: "Long Black",
+          harga: 20000,
+          kategori: "Kopi",
+          deskripsi: "Air panas dituang lebih dulu lalu espresso agar crema tetap utuh.",
+          gambar: "https://images.pexels.com/photos/10066815/pexels-photo-10066815.jpeg?auto=compress&cs=tinysrgb&w=800",
+        },
+        {
+          nama: "Cold Brew",
+          harga: 22000,
+          kategori: "Kopi",
+          deskripsi: "Seduhan kopi dingin berkarakter halus dengan tingkat asam rendah.",
+          gambar: "https://images.unsplash.com/photo-1507807837335-4c6bda7fc803?auto=format&fit=crop&w=800&q=80",
+        },
+        {
+          nama: "Cappuccino",
+          harga: 24000,
+          kategori: "Kopi",
+          deskripsi: "Keseimbangan espresso, susu hangat, dan buih tebal lembut.",
+          gambar: "https://images.unsplash.com/photo-1578314675249-a6910f80cc4e?auto=format&fit=crop&w=800&q=80",
+        },
+        {
+          nama: "Flat White",
+          harga: 24000,
+          kategori: "Kopi",
+          deskripsi: "Microfoam tipis lembut di atas double espresso beraroma karamel.",
+          gambar: "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=800&q=80",
         },
         {
           nama: "Caffe Latte",
@@ -433,15 +762,80 @@
           nama: "Caramel Macchiato",
           harga: 26000,
           kategori: "Kopi",
-          deskripsi: "Susu vanilla, espresso harum, dan sirup karamel manis di bagian atas.",
+          deskripsi: "Susu vanilla, espresso harum, dan sirup karamel manis di atasnya.",
           gambar: "https://images.unsplash.com/photo-1485808191679-5f86510681a2?auto=format&fit=crop&w=800&q=80",
+        },
+        // Non-Kopi (3)
+        {
+          nama: "Matcha Latte",
+          harga: 25000,
+          kategori: "Non-Kopi",
+          deskripsi: "Bubuk matcha Jepang premium berpadu susu lembut yang menenangkan.",
+          gambar: "https://images.unsplash.com/photo-1536256263959-770b48d82b0a?auto=format&fit=crop&w=800&q=80",
         },
         {
           nama: "Chocolate Classic",
           harga: 22000,
           kategori: "Non-Kopi",
-          deskripsi: "Cokelat pekat pilihan dengan susu segar, pas untuk pencinta non-kopi.",
+          deskripsi: "Cokelat pekat pilihan dengan susu segar untuk pencinta non-kopi.",
           gambar: "https://images.unsplash.com/photo-1542990253-0d0f5be5f0ed?auto=format&fit=crop&w=800&q=80",
+        },
+        {
+          nama: "Iced Lemon Tea",
+          harga: 16000,
+          kategori: "Non-Kopi",
+          deskripsi: "Teh hitam segar berpadu perasan lemon dingin yang menyegarkan.",
+          gambar: "https://images.pexels.com/photos/31739573/pexels-photo-31739573.jpeg?auto=compress&cs=tinysrgb&w=800",
+        },
+        // Pastry & Snack (7)
+        {
+          nama: "Butter Croissant",
+          harga: 22000,
+          kategori: "Pastry & Snack",
+          deskripsi: "Pastry renyah berlapis mentega harum, cocok teman kopi pagi.",
+          gambar: "https://images.pexels.com/photos/41609412/pexels-photo-41609412.jpeg?auto=compress&cs=tinysrgb&w=800",
+        },
+        {
+          nama: "Espresso Cake",
+          harga: 28000,
+          kategori: "Pastry & Snack",
+          deskripsi: "Kue lembut beraroma kopi dan taburan kakao yang tidak terlalu manis.",
+          gambar: "https://images.pexels.com/photos/639024/pexels-photo-639024.jpeg?auto=compress&cs=tinysrgb&w=800",
+        },
+        {
+          nama: "Chocolate Cheesecake",
+          harga: 30000,
+          kategori: "Pastry & Snack",
+          deskripsi: "Cheesecake cokelat creamy dengan tekstur lumer dan gurih ringan.",
+          gambar: "https://images.pexels.com/photos/1334127/pexels-photo-1334127.jpeg?auto=compress&cs=tinysrgb&w=800",
+        },
+        {
+          nama: "Choco Berry Cake",
+          harga: 32000,
+          kategori: "Pastry & Snack",
+          deskripsi: "Potongan kue cokelat pekat dengan topping buah beri segar.",
+          gambar: "https://images.pexels.com/photos/11637945/pexels-photo-11637945.jpeg?auto=compress&cs=tinysrgb&w=800",
+        },
+        {
+          nama: "Choco Chip Cookies",
+          harga: 18000,
+          kategori: "Pastry & Snack",
+          deskripsi: "Kue panggang renyah di tepi dan lembut di dalam dengan choco chip.",
+          gambar: "https://images.pexels.com/photos/31233297/pexels-photo-31233297.jpeg?auto=compress&cs=tinysrgb&w=800",
+        },
+        {
+          nama: "Chocolate Chip Muffin",
+          harga: 20000,
+          kategori: "Pastry & Snack",
+          deskripsi: "Muffin empuk penuh potongan cokelat panggang untuk camilan santai.",
+          gambar: "https://images.pexels.com/photos/30387798/pexels-photo-30387798.jpeg?auto=compress&cs=tinysrgb&w=800",
+        },
+        {
+          nama: "Brunch Sandwich & Fries",
+          harga: 34000,
+          kategori: "Pastry & Snack",
+          deskripsi: "Porsi hangat sandwich panggang lengkap dengan kentang goreng renyah.",
+          gambar: "https://images.pexels.com/photos/17277827/pexels-photo-17277827.jpeg?auto=compress&cs=tinysrgb&w=800",
         },
       ];
 
@@ -463,36 +857,8 @@
         );
       }
 
-      function renderMenu() {
-        const container = document.getElementById("menuContainer");
+      function renderMenuOptions() {
         const selectMenu = document.getElementById("onlineMenu");
-
-        container.innerHTML = menuData
-          .map((item) => {
-            const label = `${item.nama} (${formatRupiah(item.harga)})`;
-            return `
-          <div class="col-md-6 col-lg-4">
-            <div class="card menu-card h-100">
-              <div class="menu-img-wrap">
-                <span class="menu-category-badge">${escapeHtml(item.kategori)}</span>
-                <img src="${escapeHtml(item.gambar)}" alt="${escapeHtml(item.nama)}" loading="lazy" onerror="this.onerror=null;this.src='${FALLBACK_IMG}'" />
-              </div>
-              <div class="card-body d-flex flex-column">
-                <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
-                  <h5 class="card-title fw-bold mb-0" style="color: var(--coklat-gelap);">${escapeHtml(item.nama)}</h5>
-                  <span class="menu-price text-nowrap">${formatRupiah(item.harga)}</span>
-                </div>
-                <p class="card-text small text-muted mb-3">${escapeHtml(item.deskripsi)}</p>
-                <a href="#pemesanan-online" data-menu-label="${escapeHtml(label)}" class="btn btn-sm btn-outline-kopi rounded-pill mt-auto btn-pilih-menu">
-                  <i class="bi bi-cart-plus me-1"></i>Pesan Menu Ini
-                </a>
-              </div>
-            </div>
-          </div>
-        `;
-          })
-          .join("");
-
         selectMenu.innerHTML =
           `<option value="" selected disabled>Pilih menu...</option>` +
           menuData
@@ -503,6 +869,35 @@
             .join("");
       }
 
+      function renderMenuGrid(activeCategory = "Semua") {
+        const container = document.getElementById("menuContainer");
+        const filtered = activeCategory === "Semua" ? menuData : menuData.filter((item) => item.kategori === activeCategory);
+
+        container.innerHTML = filtered
+          .map((item) => {
+            const label = `${item.nama} (${formatRupiah(item.harga)})`;
+            return `
+          <div class="col-sm-6 col-lg-3">
+            <div class="card menu-card h-100">
+              <div class="menu-img-wrap">
+                <span class="menu-category-badge">${escapeHtml(item.kategori)}</span>
+                <img src="${escapeHtml(item.gambar)}" alt="${escapeHtml(item.nama)}" loading="lazy" onerror="this.onerror=null;this.src='${FALLBACK_IMG}'" />
+              </div>
+              <div class="card-body d-flex flex-column p-3">
+                <h5 class="card-title mb-1">${escapeHtml(item.nama)}</h5>
+                <span class="menu-price mb-2">${formatRupiah(item.harga)}</span>
+                <p class="card-text mb-3">${escapeHtml(item.deskripsi)}</p>
+                <a href="#pemesanan-online" data-menu-label="${escapeHtml(label)}" class="btn btn-sm btn-outline-kopi rounded-pill mt-auto btn-pilih-menu">
+                  <i class="bi bi-cart-plus me-1"></i>Pesan Menu Ini
+                </a>
+              </div>
+            </div>
+          </div>
+        `;
+          })
+          .join("");
+      }
+
       function pilihMenu(label) {
         const selectMenu = document.getElementById("onlineMenu");
         if (selectMenu) {
@@ -510,45 +905,21 @@
         }
       }
 
-      renderMenu();
+      renderMenuOptions();
+      renderMenuGrid("Semua");
+
+      document.getElementById("menuFilterBar").addEventListener("click", (e) => {
+        const btn = e.target.closest(".menu-filter-btn");
+        if (!btn) return;
+        document.querySelectorAll(".menu-filter-btn").forEach((el) => el.classList.remove("active"));
+        btn.classList.add("active");
+        renderMenuGrid(btn.dataset.category);
+      });
 
       document.getElementById("menuContainer").addEventListener("click", (e) => {
         const btn = e.target.closest(".btn-pilih-menu");
         if (!btn) return;
         pilihMenu(btn.dataset.menuLabel);
-      });
-
-      // Tambah menu via URL gambar online
-      const inputImg = document.getElementById("newMenuImg");
-      const previewBox = document.getElementById("previewBox");
-      const previewImg = document.getElementById("previewImg");
-
-      inputImg.addEventListener("input", () => {
-        const url = inputImg.value.trim();
-        if (url.startsWith("http")) {
-          previewImg.src = url;
-          previewBox.classList.remove("d-none");
-        } else {
-          previewBox.classList.add("d-none");
-        }
-      });
-
-      document.getElementById("formTambahMenu").addEventListener("submit", (e) => {
-        e.preventDefault();
-        menuData.push({
-          nama: document.getElementById("newMenuName").value.trim(),
-          harga: Number(document.getElementById("newMenuPrice").value),
-          kategori: document.getElementById("newMenuCategory").value,
-          deskripsi: document.getElementById("newMenuDesc").value.trim(),
-          gambar: inputImg.value.trim(),
-        });
-        renderMenu();
-        e.target.reset();
-        previewBox.classList.add("d-none");
-        const modalInstance = bootstrap.Modal.getInstance(document.getElementById("modalTambahMenu"));
-        if (modalInstance) {
-          modalInstance.hide();
-        }
       });
 
       // Koneksi ke Google Sheets
