@@ -1,0 +1,361 @@
+:root {
+  --coklat-gelap: #26160f;
+  --coklat-tua: #46291b;
+  --coklat-mocha: #6b422e;
+  --coklat-muda: #c5956c;
+  --coklat-latte: #e3c8af;
+  --krem-hangat: #faf4ed;
+  --krem-kartu: #fffdf9;
+  --teks-utama: #2f1f18;
+  --teks-muted: #70584c;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 76px;
+}
+
+body {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  color: var(--teks-utama);
+  background-color: var(--krem-kartu);
+}
+
+h1,
+h2,
+h3,
+h4,
+.navbar-brand {
+  font-family: "Montserrat", sans-serif;
+}
+
+.font-serif {
+  font-family: "Playfair Display", serif;
+}
+
+/* Navbar */
+#mainNav {
+  background: rgba(38, 22, 15, 0.96);
+  backdrop-filter: blur(8px);
+  padding: 0.9rem 0;
+  border-bottom: 1px solid rgba(197, 149, 108, 0.28);
+}
+
+#mainNav .navbar-brand {
+  color: var(--coklat-latte);
+  font-weight: 800;
+  letter-spacing: 1px;
+  font-size: 1.15rem;
+}
+
+.brand-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--coklat-muda), var(--coklat-mocha));
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+}
+
+#mainNav .nav-link {
+  color: #f6ede4;
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  margin-left: 0.75rem;
+  transition: color 0.2s ease;
+}
+
+#mainNav .nav-link:hover,
+#mainNav .nav-link.active {
+  color: var(--coklat-muda);
+}
+
+.dropdown-menu {
+  background-color: var(--coklat-gelap);
+  border: 1px solid rgba(197, 149, 108, 0.35);
+  border-radius: 12px;
+  padding: 0.5rem;
+}
+
+.dropdown-item {
+  color: #f5ebe0;
+  border-radius: 8px;
+  padding: 0.55rem 1rem;
+  font-size: 0.9rem;
+}
+
+.dropdown-item:hover {
+  background-color: var(--coklat-muda);
+  color: var(--coklat-gelap);
+  font-weight: 600;
+}
+
+/* Jumbotron / Hero */
+header.masthead {
+  min-height: 90vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: #fff;
+  padding: 8rem 1rem 5rem;
+  background:
+    linear-gradient(180deg, rgba(38, 22, 15, 0.68) 0%, rgba(70, 41, 27, 0.8) 100%),
+    url("https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1600&q=85") center/cover no-repeat;
+}
+
+.hero-badge {
+  display: inline-block;
+  background: rgba(197, 149, 108, 0.22);
+  border: 1px solid rgba(227, 200, 175, 0.55);
+  color: var(--coklat-latte);
+  padding: 0.45rem 1.15rem;
+  border-radius: 50px;
+  font-size: 0.82rem;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  margin-bottom: 1.25rem;
+}
+
+.masthead-heading {
+  font-size: clamp(2.3rem, 5.2vw, 4.1rem);
+  font-weight: 800;
+  line-height: 1.18;
+  margin-bottom: 1rem;
+  text-shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+}
+
+.masthead-lead {
+  max-width: 680px;
+  margin: 0 auto 2rem;
+  color: #f3e6d8;
+  font-size: 1.08rem;
+}
+/* Tombol */
+.btn-kopi {
+  background: linear-gradient(135deg, var(--coklat-muda), #a9764e);
+  border: none;
+  color: #fff;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  padding: 0.85rem 2.2rem;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.btn-kopi:hover {
+  color: #fff;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(70, 41, 27, 0.32);
+}
+
+.btn-outline-kopi {
+  border: 2px solid var(--coklat-tua);
+  color: var(--coklat-tua);
+  font-weight: 600;
+}
+
+.btn-outline-kopi:hover {
+  background-color: var(--coklat-tua);
+  color: #fff;
+}
+
+/* Stat Strip */
+.stat-strip {
+  background-color: var(--coklat-tua);
+  color: #f8efe6;
+  padding: 2rem 0;
+}
+
+.stat-num {
+  font-size: 1.9rem;
+  font-weight: 800;
+  color: var(--coklat-latte);
+  line-height: 1.1;
+}
+
+/* Section Umum */
+.page-section {
+  padding: 5.5rem 0;
+}
+
+.bg-krem {
+  background-color: var(--krem-hangat);
+}
+
+.section-tag {
+  display: inline-block;
+  color: var(--coklat-mocha);
+  font-weight: 700;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  margin-bottom: 0.45rem;
+}
+
+.section-heading {
+  font-weight: 800;
+  color: var(--coklat-gelap);
+  text-transform: uppercase;
+  margin-bottom: 0.65rem;
+}
+
+.section-subheading {
+  color: var(--teks-muted);
+  max-width: 640px;
+  margin: 0 auto 3rem;
+}
+
+/* Info Card (Tentang Kami) */
+.info-card {
+  background: #fff;
+  border: 1px solid var(--coklat-latte);
+  border-radius: 14px;
+  padding: 1.25rem;
+  height: 100%;
+}
+
+.info-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  background-color: var(--krem-hangat);
+  color: var(--coklat-tua);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.35rem;
+}
+
+/* Form Card */
+.form-card {
+  background: #fff;
+  border: 1px solid rgba(197, 149, 108, 0.4);
+  border-radius: 18px;
+  padding: 2.2rem;
+  box-shadow: 0 14px 36px rgba(38, 22, 15, 0.07);
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--coklat-muda);
+  box-shadow: 0 0 0 0.2rem rgba(197, 149, 108, 0.25);
+}
+
+/* Paket Stall Pernikahan */
+.package-card {
+  border: 1px solid var(--coklat-latte);
+  border-radius: 18px;
+  background: #fff;
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.package-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 34px rgba(70, 41, 27, 0.14);
+}
+
+.package-card.featured {
+  background: linear-gradient(180deg, var(--coklat-tua) 0%, var(--coklat-gelap) 100%);
+  color: #fff;
+  border-color: var(--coklat-muda);
+}
+
+.package-card.featured .text-muted {
+  color: var(--coklat-latte) !important;
+}
+
+/* Kartu Daftar Menu */
+.menu-card {
+  border: 1px solid rgba(197, 149, 108, 0.35);
+  border-radius: 16px;
+  overflow: hidden;
+  background: #fff;
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.menu-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 14px 30px rgba(70, 41, 27, 0.12);
+}
+
+.menu-img-wrap {
+  position: relative;
+  height: 220px;
+  overflow: hidden;
+  background-color: var(--krem-hangat);
+}
+
+.menu-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.menu-card:hover .menu-img-wrap img {
+  transform: scale(1.06);
+}
+
+.menu-category-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: rgba(38, 22, 15, 0.85);
+  color: var(--coklat-latte);
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 0.3rem 0.7rem;
+  border-radius: 50px;
+}
+
+.menu-price {
+  color: var(--coklat-tua);
+  font-weight: 800;
+  font-size: 1.12rem;
+}
+
+/* Footer */
+footer {
+  background-color: var(--coklat-gelap);
+  color: #e6d6c7;
+  padding: 3.5rem 0 2rem;
+}
+
+footer a {
+  color: var(--coklat-latte);
+  text-decoration: none;
+}
+
+footer a:hover {
+  color: #fff;
+  text-decoration: underline;
+}
+
+.social-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid rgba(227, 200, 175, 0.35);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--coklat-latte);
+  transition: all 0.2s ease;
+}
+
+.social-btn:hover {
+  background-color: var(--coklat-muda);
+  border-color: var(--coklat-muda);
+  color: var(--coklat-gelap);
+}
