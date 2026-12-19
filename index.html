@@ -153,7 +153,7 @@
         <div class="row justify-content-center">
           <div class="col-lg-8">
             <div class="form-card">
-              <form id="formPemesanan Acara">
+              <form id="formPemesananAcara">
                 <div class="row g-3">
                   <div class="col-md-6">
                     <label for="acaraNama" class="form-label fw-semibold">Nama Lengkap</label>
@@ -203,7 +203,7 @@
         <div class="row justify-content-center">
           <div class="col-lg-8">
             <div class="form-card" style="background-color: var(--krem-hangat)">
-              <form id="formPemesanan Online">
+              <form id="formPemesananOnline">
                 <div class="row g-3">
                   <div class="col-md-6">
                     <label for="onlineNama" class="form-label fw-semibold">Nama Lengkap</label>
@@ -527,10 +527,20 @@
       // Koneksi ke Google Sheets
       const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxT9llhYLA4AQJHXTUkdIWbsfmUdzgcthllfD5SKcgcfVI0HUY5dpOpSlZ80fJRxtw5/exec";
 
+      function showStatus(statusBox, type, message) {
+        statusBox.innerHTML = "";
+        const alertDiv = document.createElement("div");
+        alertDiv.className = `alert alert-${type} mb-0`;
+        alertDiv.textContent = message;
+        statusBox.appendChild(alertDiv);
+      }
+
       function handleSheetForm(formId, statusId, buttonId, sheetName) {
         const form = document.getElementById(formId);
         const statusBox = document.getElementById(statusId);
         const btn = document.getElementById(buttonId);
+
+        if (!form || !statusBox || !btn) return;
 
         form.addEventListener("submit", async (e) => {
           e.preventDefault();
@@ -543,15 +553,29 @@
           formData.append("target_sheet", sheetName);
 
           try {
-            const response = await fetch(SCRIPT_URL, { method: "POST", body: formData });
-            if (response.ok) {
-              statusBox.innerHTML = `<div class="alert alert-success mb-0">Terima kasih! Data Anda berhasil dikirim ke Kopi Senja.</div>`;
+            const response = await fetch(SCRIPT_URL, {
+              method: "POST",
+              body: new URLSearchParams(formData),
+              redirect: "follow",
+            });
+
+            const rawText = await response.text();
+            let result = null;
+            try {
+              result = JSON.parse(rawText);
+            } catch (_) {
+              result = null;
+            }
+
+            if (response.ok && result && result.status === "success") {
+              showStatus(statusBox, "success", result.message || "Terima kasih! Data Anda berhasil dikirim ke Kopi Senja.");
               form.reset();
             } else {
-              throw new Error("Gagal mengirim.");
+              const errMsg = result && result.message ? result.message : "Server tidak mengembalikan konfirmasi sukses. Pastikan deployment Apps Script terbaru sudah aktif dan akses disetel ke Anyone.";
+              throw new Error(errMsg);
             }
           } catch (err) {
-            statusBox.innerHTML = `<div class="alert alert-danger mb-0">Gagal mengirim. Pastikan <strong>SCRIPT_URL</strong> sudah diisi dengan URL Web App Apps Script yang aktif.</div>`;
+            showStatus(statusBox, "danger", err.message || "Gagal mengirim. Pastikan SCRIPT_URL sudah diisi dengan URL Web App Apps Script yang aktif.");
           } finally {
             btn.disabled = false;
             btn.innerHTML = originalHTML;
