@@ -449,33 +449,48 @@
         return "Rp" + Number(angka).toLocaleString("id-ID");
       }
 
+      function escapeHtml(text) {
+        return String(text).replace(
+          /[&<>"']/g,
+          (ch) =>
+            ({
+              "&": "&amp;",
+              "<": "&lt;",
+              ">": "&gt;",
+              '"': "&quot;",
+              "'": "&#39;",
+            })[ch],
+        );
+      }
+
       function renderMenu() {
         const container = document.getElementById("menuContainer");
         const selectMenu = document.getElementById("onlineMenu");
 
         container.innerHTML = menuData
-          .map(
-            (item) => `
+          .map((item) => {
+            const label = `${item.nama} (${formatRupiah(item.harga)})`;
+            return `
           <div class="col-md-6 col-lg-4">
             <div class="card menu-card h-100">
               <div class="menu-img-wrap">
-                <span class="menu-category-badge">${item.kategori}</span>
-                <img src="${item.gambar}" alt="${item.nama}" loading="lazy" onerror="this.src='${FALLBACK_IMG}'" />
+                <span class="menu-category-badge">${escapeHtml(item.kategori)}</span>
+                <img src="${escapeHtml(item.gambar)}" alt="${escapeHtml(item.nama)}" loading="lazy" onerror="this.onerror=null;this.src='${FALLBACK_IMG}'" />
               </div>
               <div class="card-body d-flex flex-column">
                 <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
-                  <h5 class="card-title fw-bold mb-0" style="color: var(--coklat-gelap);">${item.nama}</h5>
+                  <h5 class="card-title fw-bold mb-0" style="color: var(--coklat-gelap);">${escapeHtml(item.nama)}</h5>
                   <span class="menu-price text-nowrap">${formatRupiah(item.harga)}</span>
                 </div>
-                <p class="card-text small text-muted mb-3">${item.deskripsi}</p>
-                <a href="#pemesanan-online" onclick="pilihMenu('${item.nama} (${formatRupiah(item.harga)})')" class="btn btn-sm btn-outline-kopi rounded-pill mt-auto">
+                <p class="card-text small text-muted mb-3">${escapeHtml(item.deskripsi)}</p>
+                <a href="#pemesanan-online" data-menu-label="${escapeHtml(label)}" class="btn btn-sm btn-outline-kopi rounded-pill mt-auto btn-pilih-menu">
                   <i class="bi bi-cart-plus me-1"></i>Pesan Menu Ini
                 </a>
               </div>
             </div>
           </div>
-        `,
-          )
+        `;
+          })
           .join("");
 
         selectMenu.innerHTML =
@@ -483,16 +498,25 @@
           menuData
             .map((item) => {
               const label = `${item.nama} (${formatRupiah(item.harga)})`;
-              return `<option value="${label}">${label}</option>`;
+              return `<option value="${escapeHtml(label)}">${escapeHtml(label)}</option>`;
             })
             .join("");
       }
 
       function pilihMenu(label) {
-        document.getElementById("onlineMenu").value = label;
+        const selectMenu = document.getElementById("onlineMenu");
+        if (selectMenu) {
+          selectMenu.value = label;
+        }
       }
 
       renderMenu();
+
+      document.getElementById("menuContainer").addEventListener("click", (e) => {
+        const btn = e.target.closest(".btn-pilih-menu");
+        if (!btn) return;
+        pilihMenu(btn.dataset.menuLabel);
+      });
 
       // Tambah menu via URL gambar online
       const inputImg = document.getElementById("newMenuImg");
@@ -521,18 +545,23 @@
         renderMenu();
         e.target.reset();
         previewBox.classList.add("d-none");
-        bootstrap.Modal.getInstance(document.getElementById("modalTambahMenu")).hide();
+        const modalInstance = bootstrap.Modal.getInstance(document.getElementById("modalTambahMenu"));
+        if (modalInstance) {
+          modalInstance.hide();
+        }
       });
 
       // Koneksi ke Google Sheets
-      const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxT9llhYLA4AQJHXTUkdIWbsfmUdzgcthllfD5SKcgcfVI0HUY5dpOpSlZ80fJRxtw5/exec";
+      const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwtj6CJTQ2ctGac6bXXjrKbpcB89T027lvDZ4DFd8VOUMJldTMOoC-s5apviM3iOUInpQ/exec";
 
       function showStatus(statusBox, type, message) {
         statusBox.innerHTML = "";
         const alertDiv = document.createElement("div");
         alertDiv.className = `alert alert-${type} mb-0`;
+        alertDiv.setAttribute("role", "alert");
         alertDiv.textContent = message;
         statusBox.appendChild(alertDiv);
+        statusBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
       }
 
       function handleSheetForm(formId, statusId, buttonId, sheetName) {
@@ -540,22 +569,28 @@
         const statusBox = document.getElementById(statusId);
         const btn = document.getElementById(buttonId);
 
-        if (!form || !statusBox || !btn) return;
+        if (!form || !statusBox || !btn) {
+          console.error("Elemen form tidak ditemukan:", { formId, statusId, buttonId });
+          return;
+        }
 
         form.addEventListener("submit", async (e) => {
           e.preventDefault();
           const originalHTML = btn.innerHTML;
           btn.disabled = true;
           btn.textContent = "Mengirim...";
-          statusBox.innerHTML = "";
+          showStatus(statusBox, "info", "Sedang mengirim data ke Google Sheets...");
 
-          const formData = new FormData(form);
-          formData.append("target_sheet", sheetName);
+          const payload = { target_sheet: sheetName };
+          new FormData(form).forEach((value, key) => {
+            payload[key] = String(value).trim();
+          });
 
           try {
             const response = await fetch(SCRIPT_URL, {
               method: "POST",
-              body: new URLSearchParams(formData),
+              headers: { "Content-Type": "text/plain;charset=utf-8" },
+              body: JSON.stringify(payload),
               redirect: "follow",
             });
 
@@ -571,11 +606,11 @@
               showStatus(statusBox, "success", result.message || "Terima kasih! Data Anda berhasil dikirim ke Kopi Senja.");
               form.reset();
             } else {
-              const errMsg = result && result.message ? result.message : "Server tidak mengembalikan konfirmasi sukses. Pastikan deployment Apps Script terbaru sudah aktif dan akses disetel ke Anyone.";
+              const errMsg = result && result.message ? result.message : "Respons server tidak valid. Pastikan Code.gs sudah di-deploy sebagai versi baru dan akses disetel ke Anyone.";
               throw new Error(errMsg);
             }
           } catch (err) {
-            showStatus(statusBox, "danger", err.message || "Gagal mengirim. Pastikan SCRIPT_URL sudah diisi dengan URL Web App Apps Script yang aktif.");
+            showStatus(statusBox, "danger", `Gagal mengirim: ${err && err.message ? err.message : "Periksa koneksi, SCRIPT_URL, dan pengaturan deployment Apps Script."}`);
           } finally {
             btn.disabled = false;
             btn.innerHTML = originalHTML;
